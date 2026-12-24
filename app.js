@@ -309,6 +309,8 @@ function buildChoiceOptions() {
   });
 }
 
+buildChoiceOptions();
+
 function selectedValue(name) { return nodes.form.querySelector(`input[name="${name}"]:checked`)?.value; }
 function selectValue(name, value) {
   const radio = [...nodes.form.querySelectorAll(`input[name="${name}"]`)].find(input => input.value === value);

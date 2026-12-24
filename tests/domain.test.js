@@ -112,6 +112,12 @@ test('import validation accepts a complete supported backup', () => {
   assert.equal(result.valid, true);
 });
 
+test('habit picker options cover every supported icon and color', () => {
+  assert.equal(EMOJIS.length, 30);
+  assert.equal(COLORS.length, 20);
+  assert.equal(validateData(data([habit({ icon: EMOJIS[0], color: COLORS[0] })])).valid, true);
+});
+
 test('import validation rejects malformed JSON, wrong schema, duplicates and future dates', () => {
   assert.equal(parseImportText('{bad json', '2024-01-03').valid, false);
   assert.equal(validateData({ ...data(), schemaVersion: 99 }, '2024-01-03').valid, false);
